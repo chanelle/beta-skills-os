@@ -49,6 +49,17 @@ def validate():
         errors.append(f"missing expected skill: {missing}")
     for unexpected in sorted(found - EXPECTED):
         print(f"NOTICE: unregistered new skill: {unexpected}")
+    reg = ROOT / "registry.json"
+    if reg.is_file():
+        import json
+        listed = {s["slug"] for s in json.loads(reg.read_text())["skills"]}
+        for slug in sorted(found ^ listed):
+            errors.append(f"registry mismatch: {slug}")
+        for path in sorted(SKILLS.glob("*/SKILL.md")):
+            if "**Tier:**" not in path.read_text(encoding="utf-8"):
+                errors.append(f"{path.parent.name}: missing **Tier:** line")
+    else:
+        errors.append("missing registry.json")
     if not (ROOT / "assets" / "hero.png").is_file():
         errors.append("missing assets/hero.png")
     if not (ROOT / "README.md").is_file():

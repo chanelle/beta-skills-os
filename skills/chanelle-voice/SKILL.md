@@ -5,7 +5,7 @@ description: Preserve Chanelle Henry’s editorial voice and brand intent.
 
 # Chanelle Voice
 
-**Version:** 0.2.0 · **Maturity:** Specification, not yet platform-tested. **Provenance:** Chanelle-originated workflow specification.
+**Version:** 0.2.0 · **Tier:** Keep (own build) · **Maturity:** Specification, not yet platform-tested. **Provenance:** Chanelle-originated workflow specification.
 
 ## Trigger
 Use when explicitly requested or necessary to complete a previously authorized task. Do not infer permission to publish, send, or modify accounts from casual mentions.

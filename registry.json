@@ -1,0 +1,29 @@
+{
+  "registry_version": "1.0.0",
+  "verified_at": "2026-12-01",
+  "verified_against": {"branch": "audit/2026-12-01-triage", "base_commit": "a2a21f0", "runtime_tests": "19 passed (pytest)", "static_validator": "PASS 13/13"},
+  "tiers": {"keep": "own build, maintained here", "pointer": "upstream skill + Chanelle overrides only", "merged": "alias of another skill", "moved": "canonical home in another repo", "not_built": "recorded, intentionally absent"},
+  "skills": [
+    {"slug": "squeaky-wheel", "tier": "keep", "version": "0.6.1", "tests": "spec scenarios only; no automated tests", "readiness": "operational spec; connectors uncertified"},
+    {"slug": "verify-gate", "tier": "keep", "version": "0.2.0", "tests": "runtime/tests (part of 19 passing)", "readiness": "runtime-tested; live agent integration unverified"},
+    {"slug": "chanelle-voice", "tier": "keep", "version": "0.2.0", "tests": "none", "readiness": "spec; value is the voice profile, not the framework"},
+    {"slug": "case-executor", "tier": "merged", "into": "squeaky-wheel", "version": "0.2.0"},
+    {"slug": "agent-authority-audit", "tier": "moved", "home": "github.com/chanelle/boundary-proof"},
+    {"slug": "deep-research", "tier": "pointer", "upstream": "Anthropic deep-research skill"},
+    {"slug": "ux-copy", "tier": "pointer", "upstream": "Anthropic design plugin ux-copy"},
+    {"slug": "design-director", "tier": "pointer", "upstream": "Anthropic frontend-design + design-system"},
+    {"slug": "brain-to-skill", "tier": "pointer", "upstream": "anthropics/skills skill-creator"},
+    {"slug": "publish-pipeline", "tier": "pointer", "upstream": "own account skills publish-one + unmuted-content"},
+    {"slug": "council-protocol", "tier": "pointer", "upstream": "obra/superpowers (MIT) dispatching-parallel-agents + subagent-driven-development"},
+    {"slug": "ssot-guardian", "tier": "pointer", "upstream": "uchimata2/handoff-skill (MIT)", "note": "now carries knowledge-capture rule and Are.na/SSOT map rule"},
+    {"slug": "usage-observatory", "tier": "pointer", "upstream": "Claude explain-usage + provider dashboards"}
+  ],
+  "not_built": [
+    {"slug": "one-track-operator", "resolution": "enforced by user preferences across agents; no skill file needed"},
+    {"slug": "evidence-packager", "resolution": "covered by squeaky-wheel 'High-stakes packet quality gate'"},
+    {"slug": "skill-librarian", "resolution": "this registry plus validator cross-check"},
+    {"slug": "knowledge-capture", "resolution": "folded into ssot-guardian procedure step 10"},
+    {"slug": "receipts", "resolution": "never merged (validated Nov 25 in a working copy only); evidence ledger covered by squeaky-wheel evidence_refs + correction ledger; rebuild only if a live case needs more"}
+  ],
+  "policy": "Adopt > Adapt > Build. No new skill files until a pointer fails a real task, logged as evidence, and passes the Sunday Gatekeeper review."
+}

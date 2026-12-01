@@ -5,7 +5,9 @@ description: Move an authorized real-world case from remembered context through 
 
 # Case Executor
 
-**Version:** 0.1.0 · **Maturity:** Specification; platform integration and test runs pending.
+**Version:** 0.2.0 · **Maturity:** Specification; platform integration and test runs pending.
+
+**Tier:** Merged → `squeaky-wheel` (alias kept for compatibility; do not extend this file)
 
 ## Purpose
 Move an authorized real-world case from remembered context through evidence gathering, preparation, handoffs, and verified resolution.

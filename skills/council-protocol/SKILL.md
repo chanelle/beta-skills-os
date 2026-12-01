@@ -5,10 +5,15 @@ description: Coordinate ChatGPT, Claude, Kai, and other authorized agents throug
 
 # Council Protocol
 
-**Version:** 0.1.0 · **Maturity:** Specification; platform integration and test runs pending.
+**Version:** 0.2.0 · **Maturity:** Specification; platform integration and test runs pending.
 
 ## Purpose
 Coordinate ChatGPT, Claude, Kai, and other authorized agents through shared state, delegated tasks, approval boundaries, and evidence-based handoffs.
+
+**Tier:** Pointer · **Upstream:** obra/superpowers `dispatching-parallel-agents` + `subagent-driven-development` · **Upstream license:** MIT
+
+## Upstream and overrides
+Run the upstream skill. Everything below in this file is Chanelle-specific override (rules, data sources, approval boundaries), not a reimplementation. Do not expand this file into a parallel build; if the upstream fails a real task, log the failure as evidence and raise a Build proposal at the Sunday Gatekeeper review.
 
 ## Trigger
 Invoke when the user requests the workflow or a previously authorized task requires it. Casual mentions do not authorize external actions.

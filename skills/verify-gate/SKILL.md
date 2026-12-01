@@ -5,7 +5,7 @@ description: Verify claims of completed agent work against inspectable evidence 
 
 # Verify Gate
 
-**Version:** 0.2.0 · **Maturity:** Specification with reproducible acceptance scenarios; integration not yet certified.
+**Version:** 0.2.0 · **Tier:** Keep (own build) · **Maturity:** Specification with reproducible acceptance scenarios; integration not yet certified.
 
 ## When to invoke
 Before reporting that an external action succeeded, a document was published, a payment was made, a task was completed, or an agent handoff finished. Also invoke when a source contradicts an earlier status.
