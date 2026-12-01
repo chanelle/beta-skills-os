@@ -5,7 +5,7 @@ description: Persistently advance high-risk unresolved cases through verified co
 
 # Squeaky Wheel
 
-**Version:** 0.6.0 · **Maturity:** Operational specification; connector integrations and automated scenario tests pending.
+**Version:** 0.6.1 · **Tier:** Keep (own build; absorbs case-executor) · **Maturity:** Operational specification; connector integrations and automated scenario tests pending.
 
 ## Purpose
 
@@ -16,6 +16,10 @@ Own unresolved high-risk outcomes across conversations and agents. Advance the n
 Invoke for an existing Squeaky Wheel case, a user-designated high-risk outcome, or an authorized scheduled check. Merely mentioning a person, case, or institution does not authorize contacting them.
 
 Track a portfolio of active outcomes, not just consumer complaints. Default lanes: property/legal resolution; vehicle/administrative resolution; medical access and accountability; funded relocation; dependable practical/professional support. These are configurable, not hard-coded cases.
+
+## Required inputs
+
+`case_id` (or a user-designated high-risk outcome); the canonical case ledger; connected sources (sent and received correspondence, records, calendars, prior agent outputs); `approval_scope`; deadlines or escalation triggers. Absorbs the former `case-executor` inputs.
 
 ## First action: Recover before proposing
 
@@ -36,7 +40,7 @@ Statuses: `ACTIVE`, `WAITING_EXTERNAL`, `NEEDS_APPROVAL`, `BLOCKED`, `DONE`, `PA
 - For WAITING_EXTERNAL, record the responsible party, expected response, next checking date, and escalation rule. Silence is neither success nor closure.
 - When blocked on one case, execute eligible work on another; never equate 'waiting on a reply' with 'nothing to do'.
 
-## Continuous execution loop
+## Procedure: continuous execution loop
 
 1. Rank actionable work by actual deadline, severity of consequences, reversibility, and expected progress. Do not default to list order, novelty, or the most interesting project.
 2. Execute authorized read, research, deduplication, preparation, evidence collection, source verification, filing readiness, and internal record updates immediately.

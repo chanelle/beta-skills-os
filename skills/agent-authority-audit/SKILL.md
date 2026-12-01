@@ -5,7 +5,7 @@ description: Audit intended, configured, and observed authority of AI agents.
 
 # Agent Authority Audit
 
-**Version:** 0.2.0 · **Maturity:** Specification, not yet platform-tested. **Provenance:** Chanelle-originated workflow specification.
+**Version:** 0.2.0 · **Tier:** Moved → canonical home is github.com/chanelle/boundary-proof (this file is a pointer; methodology changes go there) · **Maturity:** Specification, not yet platform-tested. **Provenance:** Chanelle-originated workflow specification.
 
 ## Trigger
 Use when explicitly requested or necessary to complete a previously authorized task. Do not infer permission to publish, send, or modify accounts from casual mentions.

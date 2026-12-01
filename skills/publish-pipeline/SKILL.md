@@ -5,7 +5,12 @@ description: Move approved ideas through drafting, editorial QA, and channel-spe
 
 # Publish Pipeline
 
-**Version:** 0.2.0 · **Maturity:** Specification, not yet platform-tested. **Provenance:** Chanelle-originated workflow specification.
+**Version:** 0.3.0 · **Maturity:** Specification, not yet platform-tested. **Provenance:** Chanelle-originated workflow specification.
+
+**Tier:** Pointer · **Upstream:** Chanelle's own account skills `publish-one` + `unmuted-content` (internal duplicate) · **Upstream license:** own
+
+## Upstream and overrides
+Run the upstream skill. Everything below in this file is Chanelle-specific override (rules, data sources, approval boundaries), not a reimplementation. Do not expand this file into a parallel build; if the upstream fails a real task, log the failure as evidence and raise a Build proposal at the Sunday Gatekeeper review.
 
 ## Trigger
 Use when explicitly requested or necessary to complete a previously authorized task. Do not infer permission to publish, send, or modify accounts from casual mentions.
