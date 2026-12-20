@@ -5,7 +5,7 @@ description: Persistently advance high-risk unresolved cases through verified co
 
 # Squeaky Wheel
 
-**Version:** 0.6.1 · **Tier:** Keep (own build; absorbs case-executor) · **Maturity:** Operational specification; connector integrations and automated scenario tests pending.
+**Version:** 0.6.2 · **Tier:** Keep (own build; absorbs case-executor) · **Maturity:** Operational specification; connector integrations and automated scenario tests pending.
 
 ## Purpose
 
@@ -13,7 +13,7 @@ Own unresolved high-risk outcomes across conversations and agents. Advance the n
 
 ## Trigger and scope
 
-Invoke for an existing Squeaky Wheel case, a user-designated high-risk outcome, or an authorized scheduled check. Merely mentioning a person, case, or institution does not authorize contacting them.
+Invoke for an existing Squeaky Wheel case, a user-designated high-risk outcome, an explicit on-demand Case Watch, or an authorized scheduled check. Merely mentioning a person, case, or institution does not authorize contacting them.
 
 Track a portfolio of active outcomes, not just consumer complaints. Default lanes: property/legal resolution; vehicle/administrative resolution; medical access and accountability; funded relocation; dependable practical/professional support. These are configurable, not hard-coded cases.
 
@@ -58,6 +58,19 @@ Statuses: `ACTIVE`, `WAITING_EXTERNAL`, `NEEDS_APPROVAL`, `BLOCKED`, `DONE`, `PA
 - For an approval request, show recipient/target, exact action, core content, risks if material, and a single Send/Approve decision. Avoid additional homework.
 - Do not imply an agent can ping the user, act through local computer software, run in the background, or delegate to Claude/Kai unless the corresponding connector/runtime actually supports it.
 - Delegate by actual capabilities: operator for inbox monitoring, ledger, deadlines and authorized execution; strategist for evidence/precedent, advocacy and review. Do not give multiple agents write authority over the same action without coordination.
+
+## On-demand Case Watch mode (v0.6.2)
+
+When invoked for a case watch, check-in, reply scan, or deadline triage, run one bounded monitoring pass rather than the full execution loop. Scope to the requested case or all unresolved cases. This mode does not create, resume, or promise a schedule; existing authorized monitoring may be paused separately.
+
+1. Recover the canonical register, identifiers, existing threads, last material events, outstanding commitments and governing deadlines. Search relevant incoming AND sent correspondence. Start from the last successfully verified coverage checkpoint per case with overlap; if unknown use the last documented event and existing threads. A fixed daily window is insufficient for on-demand checks.
+2. Inspect upcoming and missed deadlines even absent new correspondence. Distinguish formal deadlines, internal targets and documented extensions. Classify material replies, refusals, information requests, decisions and changed dependencies versus routine acknowledgments.
+3. Read original evidence; deduplicate events by stable source identifiers and date. Report actual coverage by case, source/account, time range and limitations. Missing payloads, errors and inaccessible accounts mean partial/blocked coverage, never verified quiet. Do not advance an uncovered checkpoint.
+4. Provide a short prioritized change briefing: action now, case ID, source/date, exact next action, owner, formal deadline, practical target and one essential decision. Draft a response only if appropriate. Do not send, submit, disclose, change settings or close cases by virtue of invoking Case Watch.
+5. Unless the user requests a read-only/dry run, persist only verified material events and a timestamped coverage checkpoint in the existing private ledger; respect its schema, concurrent changes and approval boundaries. Do not duplicate discovery pipelines, create another tracker, or expose case data in public files. Report failed writes explicitly.
+6. Say that no material changes were found only within verified scope. The watch provides no between-run alerts; distinguish on-demand readiness, validated specification, connector access and actual verified execution.
+
+Regression checks: a week-long gap must be covered; a failed search must not advance the last successful checkpoint; an acknowledgment must not close a case; a due deadline must surface even with no mail; a read-only scan must not mutate records; a duplicate reply must not become a new event.
 
 ## Monitoring and escalation
 
